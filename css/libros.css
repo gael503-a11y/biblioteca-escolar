@@ -1,0 +1,135 @@
+/* ESTILO GENERAL */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f1e8;
+    color: #263d32;
+    margin: 0;
+    padding: 30px;
+}
+
+/* TITULOS */
+h1 {
+    text-align: center;
+    color: #285943;
+    font-size: 32px;
+}
+
+h2 {
+    color: #376b50;
+    margin-top: 30px;
+}
+
+/* FORMULARIOS */
+form {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* CAMPOS */
+input, select {
+    padding: 12px;
+    border: 1px solid #c5d5c8;
+    border-radius: 8px;
+    font-size: 14px;
+    flex: 1;
+    min-width: 130px;
+}
+
+/* BOTONES */
+button {
+    background-color: #376b50;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #254c38;
+}
+
+/* TABLA */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 15px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background-color: #376b50;
+    color: white;
+    padding: 14px;
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8e2;
+}
+
+tr:nth-child(even) {
+    background-color: #edf3ed;
+}
+
+/* ENLACE VOLVER */
+a {
+    display: inline-block;
+    margin-top: 25px;
+    color: #376b50;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+/* BOTÓN MODIFICAR */
+.btn-modificar {
+    background-color: #d6a84b;
+    color: #263d32;
+}
+
+.btn-modificar:hover {
+    background-color: #bd9135;
+}
+
+/* BOTÓN ELIMINAR */
+.btn-eliminar {
+    background-color: #b94b4b;
+    color: white;
+}
+
+.btn-eliminar:hover {
+    background-color: #963737;
+}
+/* ENCABEZADO */
+.encabezado {
+    text-align: center;
+    background-color: #285943;
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.encabezado h1 {
+    color: white;
+    margin: 0;
+    font-size: 34px;
+}
+
+.encabezado p {
+    color: #e5eee7;
+    margin-top: 10px;
+    font-size: 16px;
+}
