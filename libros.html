@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Libros</title>
+</head>
+<body>
+
+    <h1>Gestión de Libros</h1>
+
+    <form id="formularioLibro">
+        <input type="text" id="codigo" placeholder="Código" required>
+        <input type="text" id="titulo" placeholder="Título" required>
+        <input type="text" id="autor" placeholder="Autor" required>
+
+        <select id="estado">
+            <option value="Disponible">Disponible</option>
+            <option value="Prestado">Prestado</option>
+        </select>
+
+        <button type="submit">Agregar libro</button>
+    </form>
+
+    <h2>Buscar libros</h2>
+    <input type="text" id="busqueda" placeholder="Buscar por código, título o autor">
+
+    <h2>Libros registrados</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="listaLibros"></tbody>
+    </table>
+
+    <br>
+    <a href="index.html">Volver al inicio</a>
+
+    <script src="./js/libros.js"></script>
+</body>
+</html>
