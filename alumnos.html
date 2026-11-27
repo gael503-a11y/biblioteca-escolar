@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alumnos — Biblioteca Escolar</title>
+</head>
+<body>
+  <h1>Gestión de Alumnos</h1>
+
+  <nav>
+    <a href="index.html">Inicio</a>
+  </nav>
+
+  <section>
+    <h2>Registrar alumno</h2>
+    <form id="form-alumno">
+      <input type="hidden" id="indice-edicion" value="" />
+
+      <label for="dni">DNI ficticio:</label>
+      <input type="text" id="dni" required />
+
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" required />
+
+      <label for="apellido">Apellido:</label>
+      <input type="text" id="apellido" required />
+
+      <label for="curso">Curso:</label>
+      <input type="text" id="curso" required />
+
+      <button type="submit" id="btn-guardar">Guardar alumno</button>
+      <button type="button" id="btn-cancelar" style="display: none;">Cancelar</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Buscar alumno</h2>
+    <input type="text" id="buscador-alumno" placeholder="Buscar por DNI, nombre, apellido o curso..." />
+  </section>
+
+  <section>
+    <h2>Alumnos registrados</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>DNI ficticio</th>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Curso</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="lista-alumnos"></tbody>
+    </table>
+  </section>
+
+  <script src="js/alumnos.js"></script>
+</body>
+</html>
