@@ -1,0 +1,271 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f0ebff;
+    color: #29243b;
+}
+
+/* BARRA SUPERIOR */
+
+.barra-superior {
+    background: white;
+    min-height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 4%;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: bold;
+    color: #6040c8;
+}
+
+.logo-icono {
+    background: #6945d5;
+    color: white;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.menu {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #514b60;
+    font-size: 13px;
+}
+
+.menu a:hover,
+.menu a.activo {
+    color: #6945d5;
+    font-weight: bold;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+.contenedor {
+    width: 95%;
+    max-width: 1250px;
+    margin: 25px auto;
+}
+
+/* ENCABEZADO VIOLETA */
+
+.portada {
+    background: linear-gradient(110deg, #7044dc, #6231d0);
+    color: white;
+    padding: 28px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 15px;
+}
+
+.icono-busqueda {
+    background: #ffffff30;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 28px;
+}
+
+.portada h1 {
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.portada p {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* PANEL DEL BUSCADOR */
+
+.panel-busqueda {
+    background: white;
+    padding: 18px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+
+.panel-busqueda label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.fila-busqueda {
+    display: flex;
+    gap: 10px;
+}
+
+.fila-busqueda input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    outline: none;
+}
+
+.fila-busqueda input:focus {
+    border-color: #7044dc;
+}
+
+.btn-buscar {
+    background: #6942d1;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.btn-buscar:hover {
+    background: #512db5;
+}
+
+/* FILTROS */
+
+.filtros {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.filtro {
+    border: none;
+    background: #f0ebff;
+    color: #6040b5;
+    padding: 7px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.filtro.activo {
+    background: #7044dc;
+    color: white;
+}
+
+/* TARJETAS DE RESULTADOS */
+
+.resultados {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.tarjeta {
+    background: white;
+    border-radius: 18px;
+    padding: 15px;
+    box-shadow: 0 3px 10px #00000008;
+}
+
+.portada-libro {
+    height: 100px;
+    border-radius: 13px;
+    background: #2658c9;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.tarjeta h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.tarjeta p {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.estado {
+    display: inline-block;
+    background: #d9f8e8;
+    color: #16734b;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 10px;
+}
+
+.estado.prestado {
+    background: #ffe1e1;
+    color: #a43d3d;
+}
+
+.mensaje-vacio {
+    grid-column: 1 / -1;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    color: #777;
+}
+
+/* SECCIONES */
+
+.seccion {
+    margin-top: 25px;
+}
+
+.seccion h2 {
+    margin-bottom: 15px;
+    color: #49328d;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 750px) {
+    .barra-superior {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .resultados {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .resultados {
+        grid-template-columns: 1fr;
+    }
+
+    .fila-busqueda {
+        flex-direction: column;
+    }
+
+    .portada h1 {
+        font-size: 20px;
+    }
+}
