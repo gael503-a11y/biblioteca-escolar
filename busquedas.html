@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Búsquedas - Biblioteca Escolar</title>
+
+    <link rel="stylesheet" href="css/busquedas.css">
+</head>
+
+<body>
+
+    <!-- BARRA SUPERIOR -->
+    <header class="barra-superior">
+
+        <div class="logo">
+            <span class="logo-icono">📚</span>
+            <span>Biblioteca Escolar</span>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">🔵 Inicio</a>
+            <a href="libros.html">🟢 Libros</a>
+            <a href="alumnos.html">🔷 Alumnos</a>
+            <a href="busquedas.html" class="activo">🟣 Búsqueda</a>
+        </nav>
+
+    </header>
+
+
+    <main class="contenedor">
+
+        <!-- ENCABEZADO -->
+        <section class="portada">
+            <div class="icono-busqueda">⌕</div>
+
+            <div>
+                <h1>Gestión de búsqueda</h1>
+                <p>Encontrá libros y alumnos de nuestra biblioteca.</p>
+            </div>
+        </section>
+
+
+        <!-- BUSCADOR DE LIBROS -->
+        <section class="panel-busqueda">
+
+            <label for="buscarLibro">Buscar libros</label>
+
+            <div class="fila-busqueda">
+                <input
+                    type="text"
+                    id="buscarLibro"
+                    placeholder="Escribí un título, autor o código..."
+                >
+
+                <button class="btn-buscar" id="btnBuscarLibro">
+                    Buscar
+                </button>
+            </div>
+
+            <div class="filtros">
+                <button class="filtro activo" data-filtro="titulo">Título</button>
+                <button class="filtro" data-filtro="autor">Autor</button>
+                <button class="filtro" data-filtro="codigo">Código</button>
+            </div>
+
+        </section>
+
+
+        <!-- RESULTADOS DE LIBROS -->
+        <section class="seccion">
+
+            <h2>Resultados de libros</h2>
+
+            <div class="resultados" id="resultadosLibros">
+                <p class="mensaje-vacio">Escribí algo para buscar libros.</p>
+            </div>
+
+        </section>
+
+
+        <!-- BUSCADOR DE ALUMNOS -->
+        <section class="seccion">
+
+            <h2>Buscar alumnos</h2>
+
+            <div class="panel-busqueda">
+
+                <label for="buscarAlumno">Nombre o DNI</label>
+
+                <div class="fila-busqueda">
+                    <input
+                        type="text"
+                        id="buscarAlumno"
+                        placeholder="Escribí el nombre o DNI del alumno..."
+                    >
+
+                    <button class="btn-buscar" id="btnBuscarAlumno">
+                        Buscar
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="resultados" id="resultadosAlumnos">
+                <p class="mensaje-vacio">Escribí algo para buscar alumnos.</p>
+            </div>
+
+        </section>
+
+        <br>
+
+        <a href="index.html">← Volver al inicio</a>
+
+    </main>
+
+
+    <script src="js/busquedas.js"></script>
+
+</body>
+</html>
+
