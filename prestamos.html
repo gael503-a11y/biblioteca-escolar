@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Préstamos - Biblioteca Escolar</title>
+</head>
+<body>
+
+    <header>
+        <h1>📚 Biblioteca Escolar</h1>
+        <p>Gestión de préstamos de libros</p>
+        <a href="index.html">Volver al inicio</a>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Registrar préstamo</h2>
+
+            <form id="formularioPrestamo">
+
+                <label for="alumno">Seleccionar alumno:</label>
+                <select id="alumno" required>
+                    <option value="">Seleccionar alumno</option>
+                </select>
+
+                <br><br>
+
+                <label for="libro">Seleccionar libro:</label>
+                <select id="libro" required>
+                    <option value="">Seleccionar libro</option>
+                </select>
+
+                <br><br>
+
+                <label for="fecha">Fecha del préstamo:</label>
+                <input type="date" id="fecha" required>
+
+                <br><br>
+
+                <button type="submit">Registrar préstamo</button>
+
+            </form>
+        </section>
+
+        <section>
+            <h2>Préstamos realizados</h2>
+
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Alumno</th>
+                        <th>DNI</th>
+                        <th>Libro</th>
+                        <th>Código</th>
+                        <th>Fecha</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listaPrestamos"></tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+    <script src="js/prestamos.js"></script>
+
+</body>
+</html>
