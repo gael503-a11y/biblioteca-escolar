@@ -8,45 +8,105 @@
 </head>
 <body>
 
-   <header class="encabezado">
-    <h1>📚 Biblioteca Escolar</h1>
-    <p>Organizá y administrá los libros de nuestra biblioteca</p>
-</header>
+    <nav class="barra">
+        <h2>📗 Biblioteca Escolar</h2>
+        <div class="menu">
+            <a href="index.html">🔵 Inicio</a>
+            <a href="libros.html" class="activo">🟢 Libros</a>
+            <a href="alumnos.html">🔵 Alumnos</a>
+            <a href="busqueda.html">🟣 Búsqueda</a>
+            <a href="prestamos.html">🟠 Préstamos</a>
+            <a href="devoluciones.html">🔴 Devoluciones</a>
+        </div>
+    </nav>
 
-    <form id="formularioLibro">
-        <input type="text" id="codigo" placeholder="Código" required>
-        <input type="text" id="titulo" placeholder="Título" required>
-        <input type="text" id="autor" placeholder="Autor" required>
+    <main class="contenedor">
 
-        <select id="estado">
-            <option value="Disponible">Disponible</option>
-            <option value="Prestado">Prestado</option>
-        </select>
+        <header class="portada">
+            <div class="icono">📖</div>
+            <div>
+                <h1>Gestión de libros</h1>
+                <p>Registrá, editá y eliminá los libros del catálogo.</p>
+            </div>
+        </header>
 
-        <button type="submit">Agregar libro</button>
-    </form>
+        <section class="contenido">
 
-    <h2>Buscar libros</h2>
-    <input type="text" id="busqueda" placeholder="Buscar por código, título o autor">
+            <div class="tarjeta formulario">
+                <h2>Registrar libro</h2>
 
-    <h2>Libros registrados</h2>
+                <form id="formularioLibro">
 
-    <table border="1">
-        <thead>
-            <tr>
-                <th>Código</th>
-                <th>Título</th>
-                <th>Autor</th>
-                <th>Estado</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody id="listaLibros"></tbody>
-    </table>
+                    <div class="fila">
+                        <div class="campo">
+                            <label for="codigo">Código</label>
+                            <input type="text" id="codigo" placeholder="LB-005" required>
+                        </div>
 
-    <br>
-    <a href="index.html">Volver al inicio</a>
+                        <div class="campo">
+                            <label for="anio">Año</label>
+                            <input type="number" id="anio" placeholder="1872">
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="titulo">Título</label>
+                        <input type="text" id="titulo" placeholder="Título del libro" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="autor">Autor</label>
+                        <input type="text" id="autor" placeholder="Nombre del autor" required>
+                    </div>
+
+                    <div class="fila">
+                        <div class="campo">
+                            <label for="editorial">Editorial</label>
+                            <input type="text" id="editorial" placeholder="Editorial">
+                        </div>
+
+                        <div class="campo">
+                            <label for="genero">Género</label>
+                            <input type="text" id="genero" placeholder="Género">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-guardar">
+                        Guardar libro
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="tarjeta catalogo">
+                <h2>Catálogo</h2>
+
+                <input
+                    type="text"
+                    id="busqueda"
+                    class="buscador"
+                    placeholder="Buscar por código, título o autor..."
+                >
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Título y autor</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaLibros"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
 
     <script src="./js/libros.js"></script>
+
 </body>
 </html>
