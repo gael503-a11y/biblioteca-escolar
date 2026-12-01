@@ -3,20 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alumnos - Biblioteca Escolar</title>
+  <title>Gestión de alumnos</title>
   <link rel="stylesheet" href="css/alumnos.css" />
 </head>
 <body>
   <div class="contenedor-alumnos">
     <header class="barra-superior">
       <div class="zona-izquierda">
-        <button type="button" id="btnMenuRayas" class="btn-menu-rayas" aria-label="Abrir menú">
-          &#9776;
-        </button>
+        <button type="button" id="btnMenuRayas" class="btn-menu-rayas" aria-label="Abrir menú">&#9776;</button>
       </div>
-
       <div class="zona-centro"></div>
-
       <div class="zona-derecha">
         <a href="index.html" class="btn-inicio">Inicio</a>
       </div>
@@ -24,15 +20,9 @@
 
     <div class="cuerpo-con-menu">
       <aside id="menuLateralAlumnos" class="menu-lateral">
-        <button type="button" id="irRegistrarAlumno" class="btn-opcion-menu">
-          Registrar alumno
-        </button>
-        <button type="button" id="irBuscarAlumno" class="btn-opcion-menu">
-          Buscar alumnos
-        </button>
-        <button type="button" id="irAlumnosRegistrados" class="btn-opcion-menu">
-          Alumnos registrados
-        </button>
+        <button type="button" id="irRegistrarAlumno" class="btn-opcion-menu">Registrar alumno</button>
+        <button type="button" id="irBuscarAlumno" class="btn-opcion-menu">Buscar alumnos</button>
+        <button type="button" id="irAlumnosRegistrados" class="btn-opcion-menu">Alumnos registrados</button>
       </aside>
 
       <div id="bienvenidaAlumnos" class="bienvenida-alumnos">
@@ -40,44 +30,47 @@
           <h2 class="titulo-portada-alumnos">GESTIÓN DE ALUMNOS</h2>
         </div>
         <p class="texto-portada-alumnos">
-          Acá podés cargar alumnos nuevos, buscar a uno por su DNI o nombre y ver la lista de los que ya están anotados. Tocá las tres rayitas de arriba para elegir.
+          Cargá alumnos nuevos, buscá por DNI o nombre y revisá los registrados desde el menú de tres rayitas.
         </p>
       </div>
 
       <main class="contenido-seccion seccion-oculta" id="panelContenidoPrincipal">
         <section id="secRegistrarAlumno" class="seccion-oculta">
           <h2>Registrar alumno</h2>
-          <form id="form-alumno">
+          <form id="form-alumno" novalidate>
             <input type="hidden" id="indice-edicion" value="" />
             <div>
               <label for="dni">DNI:</label>
-              <input type="text" id="dni" required />
+              <input type="text" id="dni" />
             </div>
             <div>
               <label for="nombre">Nombre:</label>
-              <input type="text" id="nombre" required />
+              <input type="text" id="nombre" />
             </div>
             <div>
               <label for="apellido">Apellido:</label>
-              <input type="text" id="apellido" required />
+              <input type="text" id="apellido" />
             </div>
             <div>
               <label for="curso">Curso:</label>
-              <input type="text" id="curso" required />
+              <input type="text" id="curso" />
             </div>
-            <div>
+            <p id="mensajeValidacion" class="mensaje-aviso" style="display:none;">
+              Completá DNI, nombre, apellido y curso antes de guardar.
+            </p>
+            <div class="acciones-form">
               <button type="submit" id="btn-guardar">Guardar alumno</button>
-              <button type="button" id="btn-cancelar" style="display: none;">Cancelar</button>
+              <button type="button" id="btn-cancelar" style="display:none;">Cancelar</button>
             </div>
           </form>
         </section>
 
         <section id="secBuscarYTabla" class="seccion-oculta">
-          <div id="bloqueBuscador" class="barra-busqueda-vista seccion-oculta" style="display: none;">
-            <input type="text" id="buscador-alumno" placeholder="Escribí DNI o nombre y apretá Enter..." />
+          <div id="bloqueBuscador" class="barra-busqueda-vista seccion-oculta" style="display:none;">
+            <input type="text" id="buscador-alumno" placeholder="Escribí DNI, nombre, apellido o curso..." />
           </div>
 
-          <div id="bloqueTablaResultados" class="seccion-oculta" style="display: none;">
+          <div id="bloqueTablaResultados" class="seccion-oculta" style="display:none;">
             <h2>Alumnos registrados</h2>
             <table>
               <thead>
@@ -91,6 +84,7 @@
               </thead>
               <tbody id="lista-alumnos"></tbody>
             </table>
+            <p id="mensajeVacio" class="mensaje-aviso" style="display:none;">No hay alumnos para mostrar.</p>
           </div>
         </section>
       </main>
@@ -98,129 +92,5 @@
   </div>
 
   <script src="js/alumnos.js"></script>
-  <script>
-    const btnMenuRayas = document.getElementById("btnMenuRayas");
-    const menuLateral = document.getElementById("menuLateralAlumnos");
-    const irRegistrar = document.getElementById("irRegistrarAlumno");
-    const irBuscar = document.getElementById("irBuscarAlumno");
-    const irRegistrados = document.getElementById("irAlumnosRegistrados");
-
-    const bienvenidaAlumnos = document.getElementById("bienvenidaAlumnos");
-    const panelPrincipal = document.getElementById("panelContenidoPrincipal");
-    const secRegistrar = document.getElementById("secRegistrarAlumno");
-    const secBuscarYTabla = document.getElementById("secBuscarYTabla");
-    const bloqueBuscador = document.getElementById("bloqueBuscador");
-    const bloqueTabla = document.getElementById("bloqueTablaResultados");
-    const inputBuscador = document.getElementById("buscador-alumno");
-    const tbodyLista = document.getElementById("lista-alumnos");
-
-    function marcarActivo(botonActivo) {
-      [irRegistrar, irBuscar, irRegistrados].forEach((btn) => {
-        btn.classList.toggle("activo", btn === botonActivo);
-      });
-    }
-
-    function mostrarBienvenida(visible) {
-      if (!bienvenidaAlumnos) return;
-      bienvenidaAlumnos.classList.toggle("seccion-oculta", !visible);
-      bienvenidaAlumnos.style.display = visible ? "flex" : "none";
-    }
-
-    function mostrarPanelPrincipal(visible) {
-      if (!panelPrincipal) return;
-      panelPrincipal.classList.toggle("seccion-oculta", !visible);
-      panelPrincipal.style.display = visible ? "" : "none";
-    }
-
-    function mostrarBuscador(visible) {
-      if (!bloqueBuscador) return;
-      bloqueBuscador.classList.toggle("seccion-oculta", !visible);
-      bloqueBuscador.style.display = visible ? "" : "none";
-    }
-
-    function mostrarTabla(visible) {
-      if (!bloqueTabla) return;
-      bloqueTabla.classList.toggle("seccion-oculta", !visible);
-      bloqueTabla.style.display = visible ? "" : "none";
-    }
-
-    function mostrarTodasLasFilas() {
-      if (!tbodyLista) return;
-      Array.from(tbodyLista.querySelectorAll("tr")).forEach((tr) => {
-        tr.style.display = "";
-      });
-    }
-
-    function filtrarTablaAlBuscar() {
-      if (!tbodyLista || !inputBuscador) return;
-      const termino = inputBuscador.value.trim().toLowerCase();
-      const filas = Array.from(tbodyLista.querySelectorAll("tr"));
-
-      if (!termino) {
-        mostrarTodasLasFilas();
-        return;
-      }
-
-      filas.forEach((tr) => {
-        const textoFila = tr.textContent.toLowerCase();
-        tr.style.display = textoFila.includes(termino) ? "" : "none";
-      });
-    }
-
-    mostrarBienvenida(true);
-    mostrarPanelPrincipal(false);
-
-    btnMenuRayas.addEventListener("click", () => {
-      menuLateral.classList.toggle("abierto");
-    });
-
-    irRegistrar.addEventListener("click", () => {
-      marcarActivo(irRegistrar);
-      mostrarBienvenida(false);
-      mostrarPanelPrincipal(true);
-      secRegistrar.classList.remove("seccion-oculta");
-      secBuscarYTabla.classList.add("seccion-oculta");
-      mostrarBuscador(false);
-      mostrarTabla(false);
-    });
-
-    irBuscar.addEventListener("click", () => {
-      marcarActivo(irBuscar);
-      mostrarBienvenida(false);
-      mostrarPanelPrincipal(true);
-      secRegistrar.classList.add("seccion-oculta");
-      secBuscarYTabla.classList.remove("seccion-oculta");
-      mostrarBuscador(true);
-      mostrarTabla(false);
-      if (inputBuscador) {
-        inputBuscador.value = "";
-        inputBuscador.focus();
-      }
-    });
-
-    irRegistrados.addEventListener("click", () => {
-      marcarActivo(irRegistrados);
-      mostrarBienvenida(false);
-      mostrarPanelPrincipal(true);
-      secRegistrar.classList.add("seccion-oculta");
-      secBuscarYTabla.classList.remove("seccion-oculta");
-      mostrarBuscador(false);
-      mostrarTabla(true);
-      if (inputBuscador) {
-        inputBuscador.value = "";
-      }
-      mostrarTodasLasFilas();
-    });
-
-    if (inputBuscador) {
-      inputBuscador.addEventListener("keydown", (evento) => {
-        if (evento.key === "Enter") {
-          evento.preventDefault();
-          filtrarTablaAlBuscar();
-          mostrarTabla(true);
-        }
-      });
-    }
-  </script>
 </body>
 </html>

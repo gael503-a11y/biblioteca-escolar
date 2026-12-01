@@ -58,7 +58,6 @@ body {
   display: flex;
   gap: 20px;
   align-items: flex-start;
-  position: relative;
 }
 
 .menu-lateral {
@@ -150,8 +149,7 @@ body {
   display: none;
 }
 
-h2,
-h3 {
+h2 {
   color: #7c1d28;
   margin-top: 0;
   margin-bottom: 14px;
@@ -172,20 +170,28 @@ h3 {
   font-size: 1rem;
 }
 
-#form-alumno input[type="text"] {
+#form-alumno input[type="text"],
+#buscador-alumno {
   width: 100%;
-  padding: 12px 14px;
-  font-size: 1.05rem;
+  padding: 11px 14px;
+  font-size: 1rem;
   border: 1px solid #c9868e;
   border-radius: 6px;
   background-color: #ffffff;
   color: #381217;
 }
 
+.acciones-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 #btn-guardar,
-#btn-cancelar {
-  padding: 12px 18px;
-  font-size: 1rem;
+#btn-cancelar,
+.btn-accion {
+  padding: 10px 16px;
+  font-size: 0.95rem;
   font-weight: 700;
   border-radius: 6px;
   border: 1px solid #7c1d28;
@@ -201,27 +207,20 @@ h3 {
   background-color: #64151e;
 }
 
-#btn-cancelar {
+#btn-cancelar,
+.btn-accion {
   background-color: #f8dfe2;
   color: #581119;
 }
 
-.barra-busqueda-vista {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
+.btn-accion {
+  padding: 5px 10px;
+  font-size: 0.85rem;
+  margin-right: 4px;
 }
 
-#buscador-alumno {
-  flex: 1;
-  min-width: 240px;
-  padding: 11px 14px;
-  font-size: 1rem;
-  border: 1px solid #c9868e;
-  border-radius: 6px;
-  background-color: #ffffff;
-  color: #381217;
+.barra-busqueda-vista {
+  margin-bottom: 16px;
 }
 
 table {
@@ -240,6 +239,13 @@ td {
 th {
   background-color: #7c1d28;
   color: #ffffff;
+}
+
+.mensaje-aviso {
+  margin: 10px 0 0;
+  color: #7c1d28;
+  font-weight: 700;
+  font-size: 0.95rem;
 }
 
 @media (max-width: 760px) {
