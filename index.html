@@ -1,26 +1,393 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biblioteca Escolar</title>
+
+    <title>Biblioteca Escolar - ETP N° 1</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #eef2ff;
+            padding: 30px;
+        }
+
+        /* ENCABEZADO */
+
+        .encabezado {
+            background: linear-gradient(120deg, #142d64, #244b9c);
+            color: white;
+            padding: 35px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            min-height: 180px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.10);
+        }
+
+        .escudo {
+            width: 115px;
+            height: 115px;
+            object-fit: contain;
+            background: white;
+            border-radius: 15px;
+            padding: 5px;
+        }
+
+        .encabezado h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .encabezado p {
+            font-size: 17px;
+            color: #dce6ff;
+        }
+
+        /* CONTENEDOR DE TARJETAS */
+
+        .contenedor {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 22px;
+            margin-top: 120px;
+        }
+
+        /* TARJETAS */
+
+        .tarjeta {
+            background: white;
+            border-radius: 25px;
+            padding: 28px;
+            min-height: 350px;
+            border-top: 9px solid;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .icono {
+            width: 75px;
+            height: 75px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            margin-bottom: 22px;
+        }
+
+        .tarjeta h2 {
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .tarjeta p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* BOTONES */
+
+        .tarjeta a {
+            text-decoration: none;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            margin-top: auto;
+            width: fit-content;
+            transition: 0.3s;
+        }
+
+        .tarjeta a:hover {
+            filter: brightness(0.85);
+            transform: scale(1.05);
+        }
+
+        /* COLORES DE CADA SECCION */
+
+        .libros {
+            border-color: #087c61;
+        }
+
+        .libros .icono {
+            background: #e4f5ef;
+            color: #087c61;
+        }
+
+        .libros h2 {
+            color: #087c61;
+        }
+
+        .libros a {
+            background: #087c61;
+        }
+
+        .alumnos {
+            border-color: #087d9a;
+        }
+
+        .alumnos .icono {
+            background: #e5f5fa;
+            color: #087d9a;
+        }
+
+        .alumnos h2 {
+            color: #087d9a;
+        }
+
+        .alumnos a {
+            background: #087d9a;
+        }
+
+        .busquedas {
+            border-color: #6040b8;
+        }
+
+        .busquedas .icono {
+            background: #f0eaff;
+            color: #6040b8;
+        }
+
+        .busquedas h2 {
+            color: #6040b8;
+        }
+
+        .busquedas a {
+            background: #6040b8;
+        }
+
+        .prestamos {
+            border-color: #bd3b20;
+        }
+
+        .prestamos .icono {
+            background: #fff0e8;
+            color: #bd3b20;
+        }
+
+        .prestamos h2 {
+            color: #bd3b20;
+        }
+
+        .prestamos a {
+            background: #bd3b20;
+        }
+
+        .devoluciones {
+            border-color: #bd2857;
+        }
+
+        .devoluciones .icono {
+            background: #ffeaf2;
+            color: #bd2857;
+        }
+
+        .devoluciones h2 {
+            color: #bd2857;
+        }
+
+        .devoluciones a {
+            background: #bd2857;
+        }
+
+        /* PIE DE PAGINA */
+
+        footer {
+            text-align: center;
+            margin-top: 90px;
+            color: #526080;
+            font-size: 14px;
+        }
+
+        /* ADAPTACION A CELULARES */
+
+        @media (max-width: 1100px) {
+
+            .contenedor {
+                grid-template-columns: repeat(3, 1fr);
+                margin-top: 70px;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .encabezado {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px;
+            }
+
+            .encabezado h1 {
+                font-size: 24px;
+            }
+
+            .contenedor {
+                grid-template-columns: 1fr;
+                margin-top: 45px;
+            }
+
+            .tarjeta {
+                min-height: 300px;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 <body>
 
-    <h1>📚 Biblioteca Escolar</h1>
+    <!-- ENCABEZADO -->
 
-    <h2>Sistema de Gestión</h2>
+    <header class="encabezado">
 
-    <a href="libros.html"><button>Libros</button></a>
+        <img src="escudo.jpg"
+             alt="Escudo ETP N° 1 Belmonte"
+             class="escudo">
 
-    <a href="alumnos.html"><button>Alumnos</button></a>
+        <div>
 
-    <a href="prestamos.html"><button>Préstamos</button></a>
+            <h1>¡Bienvenidos a la Biblioteca Escolar!</h1>
 
-    <a href="busquedas.html"><button>Búsquedas</button></a>
+            <p>
+                Encontrá, prestá y devolvé libros en un solo lugar.
+            </p>
 
-    <a href="devoluciones.html"><button>Devoluciones</button></a>
+            <p>
+                E.T.P. N° 1 - Belmonte
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- SECCIONES PRINCIPALES -->
+
+    <main class="contenedor">
+
+        <!-- LIBROS -->
+
+        <section class="tarjeta libros">
+
+            <div class="icono">📚</div>
+
+            <h2>Gestión de libros</h2>
+
+            <p>
+                Registrá, editá y organizá el catálogo de libros.
+            </p>
+
+            <a href="libros.html">Entrar</a>
+
+        </section>
+
+
+        <!-- ALUMNOS -->
+
+        <section class="tarjeta alumnos">
+
+            <div class="icono">👤</div>
+
+            <h2>Gestión de alumnos</h2>
+
+            <p>
+                Registrá y administrá los datos de los alumnos.
+            </p>
+
+            <a href="alumnos.html">Entrar</a>
+
+        </section>
+
+
+        <!-- BUSQUEDAS -->
+
+        <section class="tarjeta busquedas">
+
+            <div class="icono">🔎</div>
+
+            <h2>Búsqueda de libros</h2>
+
+            <p>
+                Buscá libros por título, autor o código.
+            </p>
+
+            <a href="busquedas.html">Entrar</a>
+
+        </section>
+
+
+        <!-- PRESTAMOS -->
+
+        <section class="tarjeta prestamos">
+
+            <div class="icono">➡️</div>
+
+            <h2>Gestión de préstamos</h2>
+
+            <p>
+                Prestá un ejemplar y controlá los vencimientos.
+            </p>
+
+            <a href="prestamos.html">Entrar</a>
+
+        </section>
+
+
+        <!-- DEVOLUCIONES -->
+
+        <section class="tarjeta devoluciones">
+
+            <div class="icono">⬅️</div>
+
+            <h2>Gestión de devoluciones</h2>
+
+            <p>
+                Cerrá préstamos y liberá ejemplares.
+            </p>
+
+            <a href="devoluciones.html">Entrar</a>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PAGINA -->
+
+    <footer>
+
+        <p>Biblioteca Escolar - E.T.P. N° 1 Belmonte</p>
+
+        <p>Sistema de Gestión Bibliotecaria</p>
+
+    </footer>
 
 </body>
 
