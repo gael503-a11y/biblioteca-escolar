@@ -1,0 +1,233 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devoluciones | Biblioteca Escolar</title>
+    <link rel="stylesheet" href="css/devoluciones.css">
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <!-- MENÚ LATERAL -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span>✿</span>
+                <h2>Biblioteca</h2>
+                <p>Un mundo de historias</p>
+            </div>
+
+            <nav>
+                <a href="index.html">⌂ Inicio</a>
+                <a href="libros.html">▤ Libros</a>
+                <a href="alumnos.html">♧ Alumnos</a>
+                <a href="prestamos.html">♡ Préstamos</a>
+                <a href="busquedas.html">⌕ Búsquedas</a>
+                <a href="devoluciones.html" class="activo">↩ Devoluciones</a>
+            </nav>
+
+            <div class="sidebar-decoracion">
+                ✧ Un libro, mil mundos ✧
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="contenido">
+
+            <header class="encabezado">
+                <div>
+                    <p class="subtitulo">GESTIÓN DE BIBLIOTECA</p>
+                    <h1>Devoluciones</h1>
+                    <p class="descripcion">
+                        Administrá y controlá el regreso de los libros a nuestra biblioteca.
+                    </p>
+                </div>
+
+                <div class="decoracion">
+                    ✿ ✧ ♡
+                </div>
+            </header>
+
+            <section class="bienvenida">
+                <div>
+                    <h2>¡Cada historia vuelve a casa!</h2>
+                    <p>Consultá los préstamos y registrá las devoluciones de manera sencilla.</p>
+                </div>
+                <span>📚</span>
+            </section>
+
+            <!-- TARJETAS DE ESTADÍSTICAS -->
+            <section class="estadisticas">
+
+                <div class="tarjeta">
+                    <div class="tarjeta-icono icono-lila">📖</div>
+                    <div>
+                        <p>Préstamos activos</p>
+                        <h3>24</h3>
+                        <span>Libros pendientes de devolución</span>
+                    </div>
+                </div>
+
+                <div class="tarjeta">
+                    <div class="tarjeta-icono icono-rosa">♡</div>
+                    <div>
+                        <p>Devoluciones realizadas</p>
+                        <h3>86</h3>
+                        <span>Libros que volvieron a casa</span>
+                    </div>
+                </div>
+
+                <div class="tarjeta">
+                    <div class="tarjeta-icono icono-dorado">⌛</div>
+                    <div>
+                        <p>Préstamos atrasados</p>
+                        <h3>05</h3>
+                        <span>Requieren seguimiento</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- SECCIÓN DE PRÉSTAMOS PENDIENTES -->
+            <section class="seccion-prestamos">
+
+                <div class="titulo-seccion">
+                    <div>
+                        <p class="subtitulo">CONTROL DE BIBLIOTECA</p>
+                        <h2>Préstamos pendientes</h2>
+                        <p>Listado de libros que todavía no fueron devueltos.</p>
+                    </div>
+
+                    <span class="etiqueta-pendientes">● En seguimiento</span>
+                </div>
+
+                    <!-- BUSCADOR Y FILTROS -->
+                    <div class="herramientas-tabla">
+
+                        <div class="buscador">
+                            <span>⌕</span>
+                            <input
+                                type="text"
+                                id="buscarDevolucion"
+                                placeholder="Buscar por alumno o libro..."
+                            >
+                        </div>
+
+                        <div class="filtro">
+                            <select id="filtroEstado">
+                                <option value="todos">Todos los estados</option>
+                                <option value="vigente">Vigente</option>
+                                <option value="atrasado">Atrasado</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                <div class="tabla-contenedor">
+                    <table class="tabla-devoluciones">
+                        <thead>
+                            <tr>
+                                <th>Alumno</th>
+                                <th>Libro</th>
+                                <th>Fecha de préstamo</th>
+                                <th>Fecha límite</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Lucía Fernández</td>
+                                <td>El principito</td>
+                                <td>20/11/2026</td>
+                                <td>27/11/2026</td>
+                                <td><span class="estado atrasado">Atrasado</span></td>
+                                <td><button class="btn-devolver">Devolver</button></td>
+                            </tr>
+
+                            <tr>
+                                <td>Mateo González</td>
+                                <td>Harry Potter</td>
+                                <td>26/11/2026</td>
+                                <td>03/12/2026</td>
+                                <td><span class="estado vigente">Vigente</span></td>
+                                <td><button class="btn-devolver">Devolver</button></td>
+                            </tr>
+
+                            <tr>
+                                <td>Camila Torres</td>
+                                <td>Alicia en el país de las maravillas</td>
+                                <td>28/11/2026</td>
+                                <td>05/12/2026</td>
+                                <td><span class="estado vigente">Vigente</span></td>
+                                <td><button class="btn-devolver">Devolver</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+       
+<!-- VENTANA DE CONFIRMACIÓN -->
+        <div class="modal-fondo" id="modalDevolucion">
+
+            <div class="modal">
+
+                <div class="modal-icono">♡</div>
+
+                <p class="modal-etiqueta">BIBLIOTECA ESCOLAR</p>
+
+                <h2>¿Confirmar devolución?</h2>
+
+                <p class="modal-descripcion">
+                    Verificá que hayas recibido el libro físicamente
+                    antes de confirmar esta operación.
+                </p>
+
+                <div class="modal-libro">
+                    <span>📖</span>
+                    <div>
+                        <small>Libro seleccionado</small>
+                        <strong id="nombreLibroModal">Nombre del libro</strong>
+                    </div>
+                </div>
+
+                <div class="modal-botones">
+
+                    <button id="cancelarDevolucion" class="btn-cancelar">
+                        Cancelar
+                    </button>
+
+                    <button id="confirmarDevolucion" class="btn-confirmar">
+                        Confirmar devolución
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MENSAJE DE DEVOLUCIÓN EXITOSA -->
+        <div class="mensaje-exito" id="mensajeExito">
+            <span>✓</span>
+            <div>
+                <strong>¡Devolución registrada!</strong>
+                <p>El libro volvió correctamente a la biblioteca.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/devoluciones.js"></script>
+</body>
+</html>
+
+
